@@ -15,7 +15,7 @@ dependencies = [
 entrypoint = "api.main:app"
 
 [tool.vercel.scripts]
-build = "npm run build"
+build = "npm ci --include=dev && npm run build"
 
 [tool.vercel.fastapi.static]
 cdn = true
