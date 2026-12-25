@@ -1,0 +1,21 @@
+[project]
+name = "airsense-air-quality-prediction"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.168.4",
+  "pandas>=2.2",
+  "numpy>=2.1",
+  "scikit-learn>=1.6",
+  "shap>=0.48",
+  "xgboost>=2.1",
+]
+
+[tool.vercel]
+entrypoint = "api.main:app"
+
+[tool.vercel.scripts]
+build = "npm run build"
+
+[tool.vercel.fastapi.static]
+cdn = true

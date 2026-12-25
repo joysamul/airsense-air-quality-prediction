@@ -408,3 +408,6 @@ def forecast(city: str, horizon: int = Query(default=3, ge=1, le=7)) -> dict:
         "predictions": predictions,
         "explanation": explain_prediction(model, first_features) if first_features is not None else None,
     }
+
+
+app.frontend("/", directory=str(Path(__file__).resolve().parents[1] / "dist"), fallback="index.html")
