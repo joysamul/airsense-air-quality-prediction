@@ -410,4 +410,6 @@ def forecast(city: str, horizon: int = Query(default=3, ge=1, le=7)) -> dict:
     }
 
 
-app.frontend("/", directory=str(Path(__file__).resolve().parents[1] / "dist"), fallback="index.html")
+frontend_dir = Path(__file__).resolve().parents[1] / "dist"
+if frontend_dir.exists():
+    app.frontend("/", directory=str(frontend_dir), fallback="index.html")

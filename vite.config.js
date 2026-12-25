@@ -5,6 +5,7 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: process.env.GITHUB_PAGES === 'true' ? '/airsense-air-quality-prediction/' : '/',
   plugins: [
     tailwindcss(),
     react(),

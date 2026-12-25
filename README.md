@@ -50,3 +50,9 @@ The CSVs do not include weather. OpenAQ live monitoring, weather, PostgreSQL per
 - `GET /api/stations?city=Kolkata`
 - `GET /api/compare?cities=Kolkata,Delhi,Mumbai`
 - `GET /api/forecast/{city}?horizon=3`
+
+## Deploy to GitHub Pages
+
+The `Deploy AirSense to GitHub Pages` workflow builds static city summaries, 90-day histories, model comparisons, and one-, three-, and seven-day forecasts from the uploaded daily dataset, then publishes the Vite site. The first deployment is triggered by pushing to `main`. The site URL is `https://joysamul.github.io/airsense-air-quality-prediction/` after the workflow completes.
+
+GitHub Pages serves static files only. The static deployment does not run FastAPI, on-demand hourly queries, live AQI, weather, or persistent alerts. Use the FastAPI service locally for those backend routes.
